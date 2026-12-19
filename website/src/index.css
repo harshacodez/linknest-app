@@ -1,0 +1,84 @@
+@import url(https://fonts.bunny.net/css?family=poppins:100,200,300,400,500,600,700,800,900);
+@import "tailwindcss";
+@import "tw-animate-css";
+
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --background: rgb(0, 0, 0);
+  --foreground: rgb(250, 250, 250);
+  --card: rgb(15, 15, 15);
+  --card-foreground: rgb(250, 250, 250);
+  --popover: rgb(15, 15, 15);
+  --popover-foreground: rgb(250, 250, 250);
+  --primary: rgb(250, 250, 250);
+  --primary-foreground: rgb(0, 0, 0);
+  --secondary: rgb(27, 27, 27);
+  --secondary-foreground: rgb(250, 250, 250);
+  --muted: rgb(39, 39, 42);
+  --muted-foreground: rgb(161, 161, 170);
+  --accent: rgb(39, 39, 42);
+  --accent-foreground: rgb(250, 250, 250);
+  --destructive: rgb(249, 47, 80);
+  --destructive-foreground: rgb(250, 250, 250);
+  --border: rgb(39, 39, 42);
+  --input: rgb(39, 39, 42);
+  --ring: rgb(39, 39, 42);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.795 0.184 86.047);
+  --sidebar-primary-foreground: oklch(0.421 0.095 57.708);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.554 0.135 66.442);
+  --radius: 0.5rem;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}

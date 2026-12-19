@@ -1,0 +1,155 @@
+// Minimalist, super-reliable icon system for React
+import React from "react";
+import type { LucideProps } from "lucide-react";
+import {
+  Folder,
+  Star,
+  BookOpen,
+  Briefcase,
+  Library,
+  Bookmark,
+  Globe,
+  Code,
+  Coffee,
+  Music,
+  Video,
+  Image,
+  Link,
+  ShoppingBag,
+  Heart,
+  Layers,
+  Settings,
+  Instagram,
+  Clock,
+  Plus,
+  Search,
+  Check,
+  X,
+  Trash2,
+  Edit,
+  Download,
+  Camera,
+  User,
+  Mail,
+  AlertTriangle,
+  Info,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  MessageSquare,
+  Brain,
+  BookText,
+} from "lucide-react";
+
+// Define icon component type
+type IconComponent = React.ForwardRefExoticComponent<
+  Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
+>;
+
+// Define our icon map with string keys
+interface IconMap {
+  [key: string]: IconComponent;
+}
+
+// Map of all available Lucide icons by their string names
+export const iconMap: IconMap = {
+  // Core icons
+  folder: LucideFolder,
+  star: Star,
+  bookopen: BookOpen, // Changed from bookOpen
+  "book-open": BookOpen,
+  briefcase: Briefcase,
+  library: Library,
+  bookmark: Bookmark,
+  globe: Globe,
+  code: Code,
+  music: Music,
+  video: Video,
+  image: Image,
+  link: LinkIcon,
+  shoppingbag: ShoppingBag, // Changed from shoppingBag
+  "shopping-bag": ShoppingBag,
+  heart: Heart,
+  layers: Layers,
+
+  // Social media (use MessageSquare as fallback for Twitter)
+  twitter: MessageSquare,
+  instagram: Instagram,
+
+  // Utility icons
+  settings: Settings,
+  clock: Clock,
+  plus: Plus,
+  search: Search,
+  check: Check,
+  x: X,
+  trash: Trash2,
+  edit: Edit,
+  download: Download,
+  camera: Camera,
+  user: User,
+  mail: Mail,
+  alert: AlertTriangle,
+  info: Info,
+  external: ExternalLink,
+  chevrondown: ChevronDown, // Changed from chevronDown
+  chevronup: ChevronUp, // Changed from chevronUp
+  chevronleft: ChevronLeft, // Changed from chevronLeft
+  chevronright: ChevronRight, // Changed from chevronRight
+  messagesquare: MessageSquare, // Changed from messageSquare
+};
+
+// Get an icon component by name
+export function getIcon(name?: string): IconComponent {
+  if (!name || typeof name !== "string") {
+    return LucideFolder; // Directly return the aliased import
+  }
+
+  const iconNameTrimmedLower = name.trim().toLowerCase(); // Added trim()
+  const IconComponent = iconMap[iconNameTrimmedLower];
+
+  if (!IconComponent || typeof IconComponent !== "function") {
+    console.warn(
+      `Icon not found: "${name}" (as lowercase: "${iconNameTrimmedLower}")`
+    );
+    return LucideFolder; // Directly return the aliased import
+  }
+
+  return IconComponent;
+}
+
+// Icon component props
+// Inherit most props from LucideProps, omit 'ref' as it's handled by React.forwardRef if IconComponent were a forwardRef component.
+// Lucide components themselves are functional components or classes that accept LucideProps.
+// Adding 'name' for our specific use case of selecting the icon.
+interface IconProps extends Omit<LucideProps, "ref"> {
+  name?: string;
+}
+
+// Icon component
+export const Icon: React.FC<IconProps> = ({ name, ...forwardedProps }) => {
+  const IconComponentToRender = React.useMemo(() => getIcon(name), [name]);
+
+  // Directly pass all other props (like color, className, size, strokeWidth)
+  // to the resolved Lucide icon component.
+  return React.createElement(IconComponentToRender, forwardedProps);
+};
+
+// Utility function to check if an icon name exists in the map and is a valid component
+export const iconExists = (name: string): boolean => {
+  if (!name || typeof name !== "string") return false;
+  const iconNameTrimmedLower = name.trim().toLowerCase(); // Added trim()
+  const iconComponent = iconMap[iconNameTrimmedLower];
+  return !!iconComponent && typeof iconComponent === "function";
+};
+
+// Get all available icon names
+export const getAvailableIconNames = (): string[] => {
+  return Object.keys(iconMap);
+};
+
+// Legacy API support
+export const getIconComponent = getIcon;
+export const ICONS_MAP = iconMap;

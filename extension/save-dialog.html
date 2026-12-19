@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save to Collection</title>
+    <link rel="stylesheet" href="content.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 500px;
+        max-height: 600px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        box-sizing: border-box;
+        /* Ensure consistent sizing */
+        min-width: 480px;
+        min-height: 550px;
+      }
+
+      /* Prevent any content from breaking out of bounds */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      #root {
+        width: 100%;
+        height: 100%;
+        min-height: 550px;
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/save-dialog.tsx"></script>
+  </body>
+</html>

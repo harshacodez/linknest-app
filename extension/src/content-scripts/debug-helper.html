@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkNest Debug Helper</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h1,
+      h2 {
+        color: #3b82f6;
+      }
+      .bookmarklet {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #3b82f6;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      .instruction {
+        background-color: #f3f4f6;
+        padding: 16px;
+        border-radius: 6px;
+        margin: 20px 0;
+      }
+      code {
+        background-color: #e5e7eb;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LinkNest Dialog Debug Helper</h1>
+
+    <p>
+      This page provides tools to help debug and test the Save to Collection
+      dialog in LinkNest.
+    </p>
+
+    <h2>Bookmarklet Test</h2>
+
+    <p>Drag this bookmarklet to your bookmarks bar:</p>
+
+    <a
+      href="javascript:(function(){if(window.LinknestDebug){console.log('[LinkNest] Status:',window.LinknestDebug.checkDialogStatus());console.log('[LinkNest] Opening dialog...');window.LinknestDebug.openDialog();}else{alert('LinkNest Debug not available. Extension may not be properly initialized.');}})()"
+      class="bookmarklet"
+      >Open LinkNest Dialog</a
+    >
+
+    <div class="instruction">
+      <h3>Instructions:</h3>
+      <ol>
+        <li>Drag the blue button above to your bookmarks bar</li>
+        <li>Navigate to any webpage</li>
+        <li>Click the bookmarklet to test opening the dialog</li>
+        <li>Check the console (F12) for debugging output</li>
+      </ol>
+    </div>
+
+    <h2>Test Hotkeys</h2>
+    <p>Try these keyboard shortcuts on any webpage:</p>
+    <ul>
+      <li><code>Ctrl+Alt+S</code> - Standard hotkey to open the dialog</li>
+      <li>
+        <code>Alt+K</code> - Test hotkey we've added specifically for debugging
+      </li>
+      <li>
+        <code>Ctrl+Alt+Escape</code> - Emergency escape to clear any stuck
+        dialogs
+      </li>
+    </ul>
+
+    <h2>Console Commands</h2>
+    <p>You can also run these commands in the browser console (F12):</p>
+    <pre><code>// Check dialog status
+window.LinknestDebug?.checkDialogStatus()
+
+// Force initialize the dialog
+window.LinknestDebug?.forceInitDialog()
+
+// Open the dialog
+window.LinknestDebug?.openDialog()
+
+// Try via message
+chrome.runtime.sendMessage({ action: 'openSaveToCollectionDialog' })
+</code></pre>
+  </body>
+</html>
